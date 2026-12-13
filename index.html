@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can I Date You?</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff5f7',
+              100: '#ffe4e9',
+              200: '#fecdd7',
+              300: '#fda4b8',
+              400: '#fb7192',
+              500: '#f43f6b',
+              600: '#e11d52',
+              700: '#be1243',
+              800: '#9f123e',
+              900: '#88133b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ROMANTIC THEME VARIABLES & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-gradient-1: #fff5f7;
+      --bg-gradient-2: #ffe4ec;
+      --bg-gradient-3: #ffd1df;
+      --bg-gradient-4: #fff0f4;
+      --rose-primary: #e11d52;
+      --rose-deep: #be1243;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 24px 60px -12px rgba(225, 29, 82, 0.16), 0 8px 24px -6px rgba(190, 18, 67, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #3f1d28;
+      transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1), color 0.7s ease;
+    }
+
+    /* Animated Romantic Gradient Background */
+    body.romantic-mode {
+      background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), var(--bg-gradient-4));
+      background-size: 300% 300%;
+      animation: ambientGradientShift 18s ease infinite;
+    }
+
+    /* Minimalist Pure White Mode for "NO" Screen */
+    body.minimal-no-mode {
+      background: #ffffff !important;
+      animation: none !important;
+      color: #111111 !important;
+    }
+
+    @keyframes ambientGradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Soft Radial Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      transition: opacity 0.8s ease;
+    }
+
+    body.minimal-no-mode .ambient-orb,
+    body.minimal-no-mode #floating-hearts-layer,
+    body.minimal-no-mode #celebration-layer {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Screen Transitions */
+    .screen-section {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s ease;
+      z-index: 10;
+      overflow-y: auto;
+    }
+
+    .screen-section.active {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Floating Background Hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -60px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUpHeart linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUpHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--heart-opacity, 0.45);
+      }
+      50% {
+        transform: translateY(-52vh) translateX(var(--sway, 25px)) rotate(12deg) scale(1);
+      }
+      88% {
+        opacity: var(--heart-opacity, 0.45);
+      }
+      100% {
+        transform: translateY(-115vh) translateX(calc(var(--sway, 25px) * -0.7)) rotate(-10deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* Celebratory Burst Heart Particles */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: burstParticle 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstParticle {
+      0% {
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      65% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Inviting YES Button Pulse & Sheen */
+    .btn-yes {
+      background: linear-gradient(135deg, #fb7192 0%, #e11d52 55%, #be1243 100%);
+      box-shadow: 0 12px 28px -6px rgba(225, 29, 82, 0.48), 0 0 0 0 rgba(244, 63, 107, 0.4);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-yes::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: sheenSweep 3.8s infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 60% {
+        left: -60%;
+      }
+      100% {
+        left: 140%;
+      }
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 36px -6px rgba(225, 29, 82, 0.58), 0 0 0 6px rgba(251, 113, 146, 0.22);
+    }
+
+    .btn-yes:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Elegant NO Button */
+    .btn-no {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(228, 200, 208, 0.9);
+      color: #6b4c56;
+      transition: all 0.3s ease;
+    }
+
+    .btn-no:hover {
+      background: #ffffff;
+      color: #3f1d28;
+      border-color: #fda4b8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(63, 29, 40, 0.12);
+    }
+
+    /* Custom Form Inputs */
+    .romantic-input {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(253, 164, 184, 0.55);
+      color: #3f1d28;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .romantic-input::placeholder {
+      color: #a87b89;
+    }
+
+    .romantic-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #e11d52;
+      box-shadow: 0 0 0 4px rgba(244, 63, 107, 0.14), 0 8px 20px -8px rgba(225, 29, 82, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .romantic-input.input-error {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+      animation: gentleShake 0.38s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Separate Step Card Transitions for YES Questionnaire */
+    .step-card-panel {
+      display: none;
+      opacity: 0;
+      transform: translateX(22px) scale(0.985);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-card-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      animation: stepSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stepSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    /* Custom Romantic Date Picker Styling */
+    .date-picker-shell {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 240, 245, 0.92));
+      border: 1.5px solid rgba(251, 113, 146, 0.45);
+      box-shadow: 0 12px 28px -10px rgba(225, 29, 82, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+    }
+
+    .date-picker-shell:focus-within {
+      border-color: #e11d52;
+      box-shadow: 0 0 0 4px rgba(244, 63, 107, 0.14), 0 14px 30px -10px rgba(225, 29, 82, 0.24);
+    }
+
+    input[type="date"].romantic-date-native {
+      color-scheme: light;
+      accent-color: #e11d52;
+    }
+
+    input[type="date"].romantic-date-native::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 9999px;
+      background-color: rgba(255, 228, 233, 0.85);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    input[type="date"].romantic-date-native::-webkit-calendar-picker-indicator:hover {
+      background-color: rgba(253, 164, 184, 0.65);
+      transform: scale(1.08);
+    }
+
+    .date-chip {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(253, 164, 184, 0.65);
+      color: #88133b;
+      transition: all 0.25s ease;
+    }
+
+    .date-chip:hover {
+      background: #ffe4e9;
+      border-color: #fb7192;
+      transform: translateY(-1px);
+    }
+
+    .date-chip.selected {
+      background: linear-gradient(135deg, #fb7192 0%, #e11d52 100%);
+      border-color: #e11d52;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(225, 29, 82, 0.4);
+    }
+
+    /* Typing Caret */
+    .typing-caret::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #e11d52;
+      animation: blinkCaret 0.85s step-end infinite;
+    }
+
+    .typing-caret.done::after {
+      display: none;
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Minimal NO Screen Lyric Fade Transition */
+    .lyric-line {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(3px);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s ease;
+    }
+
+    .lyric-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Staggered Fade-In Elements */
+    .fade-up-item {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUpReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUpReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="romantic-mode antialiased selection:bg-blush-200 selection:text-blush-900">
+
+  <!-- Ambient Soft Glowing Orbs (Hidden automatically in NO screen) -->
+  <div class="ambient-orb w-80 h-80 bg-blush-300 -top-20 -left-20"></div>
+  <div class="ambient-orb w-96 h-96 bg-pink-200 top-1/2 -right-28"></div>
+  <div class="ambient-orb w-72 h-72 bg-rose-200 -bottom-16 left-1/3"></div>
+
+  <!-- Animated Floating SVG Hearts Layer -->
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Celebratory Particle Burst Layer -->
+  <div id="celebration-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       MAIN APPLICATION CONTAINER
+       ======================================================================== -->
+  <main id="app-root" class="relative w-full min-h-screen">
+
+    <!-- ======================================================================
+         SCREEN 1: INTRODUCTION SCREEN
+         ====================================================================== -->
+    <section id="screen-intro" class="screen-section active" aria-label="Introduction">
+      <div class="glass-card max-w-lg w-full rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden">
+        <!-- Decorative Top Heart Emblem -->
+        <div class="fade-up-item inline-flex items-center justify-center w-16 h-16 rounded-full bg-blush-100/90 text-blush-600 mb-6 shadow-inner border border-blush-200/70" style="animation-delay: 0.1s;">
+          <i data-lucide="mail-heart" class="w-8 h-8 stroke-[1.75]"></i>
+        </div>
+
+        <p class="fade-up-item text-xs uppercase tracking-[0.22em] text-blush-600 font-semibold mb-3" style="animation-delay: 0.2s;">
+          A LOVE LETTER FOR YOU
+        </p>
+
+        <h1 class="fade-up-item font-serif text-3xl sm:text-5xl font-semibold text-blush-950 leading-tight mb-4" style="animation-delay: 0.32s;">
+          Hey, I have something special to ask you...
+        </h1>
+
+        <p class="fade-up-item text-base sm:text-lg text-blush-900/75 font-normal mb-9 leading-relaxed" style="animation-delay: 0.44s;">
+          INVITATION
+        </p>
+
+        <div class="fade-up-item" style="animation-delay: 0.56s;">
+          <button
+            id="btn-open-message"
+            type="button"
+            class="btn-yes text-white font-semibold text-base sm:text-lg px-8 py-4 rounded-full inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>Open My Message</span>
+            <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: THE MAIN QUESTION ("Can I Date You?")
+         ====================================================================== -->
+    <section id="screen-question" class="screen-section" aria-label="The Main Question">
+      <div class="glass-card max-w-xl w-full rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden">
+        <!-- Subtle Decorative Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100/80 text-blush-700 text-xs font-semibold tracking-wider uppercase mb-6 border border-blush-200/70">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush-500"></i>
+          <span>PLEASE SAY YES</span>
+        </div>
+
+        <!-- Typing Animated Lead-in Heading -->
+        <h2
+          id="question-typing-heading"
+          class="font-serif italic text-xl sm:text-2xl text-blush-800/85 min-h-[2rem] mb-4 typing-caret"
+        ></h2>
+
+        <!-- Prominent Main Question -->
+        <h1 class="font-display text-4xl sm:text-6xl font-bold text-blush-950 tracking-tight leading-[1.12] mb-5">
+          Can I Date You?
+        </h1>
+
+        <p class="text-sm sm:text-base text-blush-900/70 max-w-md mx-auto mb-10 leading-relaxed">
+          Hello, i really wanna ask you to date, is it okay?, i hope you say yes:>
+        </p>
+
+        <!-- Interactive YES / NO Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+          <button
+            id="btn-yes"
+            type="button"
+            class="btn-yes w-full sm:w-auto min-w-[175px] text-white font-semibold text-lg px-9 py-4 rounded-full inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+            <span>YES</span>
+          </button>
+
+          <button
+            id="btn-no"
+            type="button"
+            class="btn-no w-full sm:w-auto min-w-[145px] font-medium text-base px-8 py-4 rounded-full inline-flex items-center justify-center cursor-pointer"
+          >
+            <span>NO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: YES QUESTIONNAIRE SCREEN (5 Separate Step Cards)
+         ====================================================================== -->
+    <section id="screen-yes-form" class="screen-section py-12" aria-label="Plan Our Date">
+      <div class="max-w-lg w-full">
+        <!-- Shared Progress Header -->
+        <div class="glass-card rounded-2xl p-4 mb-5 border border-white/80">
+          <div class="flex items-center justify-between text-xs font-semibold text-blush-900 mb-2">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush-500"></i>
+              <span id="step-title-badge">Getting Official</span>
+            </span>
+            <span id="form-progress-label" class="text-blush-600">Step 1 of 6</span>
+          </div>
+          <div class="w-full h-2 bg-blush-100 rounded-full overflow-hidden">
+            <div
+              id="form-progress-bar"
+              class="h-full w-1/6 bg-gradient-to-r from-blush-400 via-blush-500 to-blush-600 rounded-full transition-all duration-500 ease-out"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Multi-Step Form Wrapper -->
+        <form id="date-plan-form" novalidate>
+
+          <!-- ================================================================
+               STEP 1 CARD: CELEBRATION + ASK HER NAME
+               ================================================================ -->
+          <div id="step-card-1" class="step-card-panel active glass-card rounded-[2rem] p-7 sm:p-10 text-center">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-semibold uppercase tracking-wider mb-3 border border-blush-200">
+              <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+              <span>Best Answer Ever</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-blush-950 mb-2">
+              WAIT... YOU SAID YES?
+            </h2>
+
+            <p class="text-sm sm:text-base text-blush-900/75 mb-7">
+              You just made my day. First, let's make it official...
+            </p>
+
+            <div class="text-left space-y-2 mb-7">
+              <label for="input-name" class="flex items-center gap-2 text-sm sm:text-base font-semibold text-blush-950">
+                <i data-lucide="user-heart" class="w-4 h-4 text-blush-600"></i>
+                <span>What should I call you, my date?</span>
+              </label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="Enter your name..."
+                class="romantic-input w-full rounded-2xl px-4 py-3.5 text-base font-medium"
+              />
+              <p id="error-name" class="hidden text-xs text-rose-600 font-medium pl-1">
+                Please enter your name so I can personalize our date plan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-next-step="2"
+              class="btn-yes w-full text-white font-semibold text-base py-4 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Continue</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- ================================================================
+               STEP 2 CARD: ASK FOR HER FAVORITE PICTURE
+               ================================================================ -->
+          <div id="step-card-2" class="step-card-panel glass-card rounded-[2rem] p-7 sm:p-10 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 mb-3 border border-blush-200/80">
+              <i data-lucide="camera" class="w-6 h-6"></i>
+            </div>
+            <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blush-600 mb-1">
+              Our Keepsake Photo
+            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-950 mb-2">
+              Can I have a cute pic of you?
+            </h3>
+            <p class="text-xs sm:text-sm text-blush-900/70 mb-6">
+              It will appear right on our final date card!
+            </p>
+
+            <!-- Circular Upload & Live Preview Frame -->
+            <div class="flex flex-col items-center mb-6">
+              <label
+                for="input-photo"
+                class="group relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-blush-400 via-blush-500 to-rose-300 shadow-lg cursor-pointer transition-transform duration-300 hover:scale-105"
+              >
+                <div class="w-full h-full rounded-full bg-white/95 overflow-hidden flex flex-col items-center justify-center relative">
+                  <img
+                    id="photo-upload-preview"
+                    src=""
+                    alt="Your selected photo"
+                    class="hidden w-full h-full object-cover"
+                  />
+                  <div id="photo-upload-placeholder" class="flex flex-col items-center justify-center text-blush-500 px-3">
+                    <i data-lucide="image-plus" class="w-8 h-8 mb-1.5 stroke-[1.75]"></i>
+                    <span class="text-[11px] font-semibold text-blush-700 leading-tight">
+                      Tap to choose photo
+                    </span>
+                  </div>
+                </div>
+                <span class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-blush-600 text-white flex items-center justify-center shadow-md border-2 border-white">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </span>
+              </label>
+
+              <input
+                type="file"
+                id="input-photo"
+                name="photo"
+                accept="image/*"
+                class="sr-only"
+              />
+
+              <button
+                type="button"
+                id="btn-change-photo"
+                class="hidden mt-3 text-xs font-semibold text-blush-600 hover:text-blush-800 underline underline-offset-4 cursor-pointer"
+              >
+                Choose a different photo
+              </button>
+              <p id="error-photo" class="hidden mt-2 text-xs text-rose-600 font-medium">
+                Please choose a photo of you for our date card!
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                data-prev-step="1"
+                class="btn-no px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                data-next-step="3"
+                class="btn-yes flex-1 text-white font-semibold text-base py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Next Question</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               STEP 3 CARD: QUESTION 1 — DESIGNED ROMANTIC DATE PICKER
+               ================================================================ -->
+          <div id="step-card-3" class="step-card-panel glass-card rounded-[2rem] p-7 sm:p-10">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 mb-3 border border-blush-200/80">
+                <i data-lucide="calendar-heart" class="w-6 h-6"></i>
+              </div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blush-600 mb-1">
+                Question 1 of 4
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-950">
+                What date are you available?
+              </h3>
+            </div>
+
+            <!-- Custom Designed Romantic Date Picker Container -->
+            <div class="date-picker-shell rounded-2xl p-4 sm:p-5 mb-4">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blush-700 inline-flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush-500"></i>
+                  <span>Quick Romantic Picks</span>
+                </span>
+                <span class="text-[11px] text-blush-800/70">Or pick any day below</span>
+              </div>
+
+              <!-- Quick Date Suggestion Chips -->
+              <div class="grid grid-cols-3 gap-2 mb-4">
+                <button
+                  type="button"
+                  id="chip-friday"
+                  class="date-chip rounded-xl py-2 px-2.5 text-xs font-semibold text-center cursor-pointer"
+                >
+                  Next Friday
+                </button>
+                <button
+                  type="button"
+                  id="chip-weekend"
+                  class="date-chip rounded-xl py-2 px-2.5 text-xs font-semibold text-center cursor-pointer"
+                >
+                  This Weekend
+                </button>
+                <button
+                  type="button"
+                  id="chip-nextweek"
+                  class="date-chip rounded-xl py-2 px-2.5 text-xs font-semibold text-center cursor-pointer"
+                >
+                  Next Week
+                </button>
+              </div>
+
+              <!-- Native Date Input Styled Inside Romantic Shell -->
+              <label for="input-date" class="block text-xs font-semibold text-blush-900 mb-1.5">
+                Select Your Preferred Date
+              </label>
+              <input
+                type="date"
+                id="input-date"
+                name="date"
+                required
+                class="romantic-input romantic-date-native w-full rounded-xl px-4 py-3 text-sm sm:text-base font-semibold"
+              />
+
+              <!-- Live Formatted Romantic Date Preview Badge -->
+              <div
+                id="date-live-preview"
+                class="mt-3.5 rounded-xl bg-blush-50/95 border border-blush-200/80 px-3.5 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm text-blush-900"
+              >
+                <i data-lucide="calendar-check-2" class="w-4 h-4 text-blush-600 shrink-0"></i>
+                <span id="date-preview-text" class="font-medium text-blush-800/80">
+                  Choose a day to preview our date
+                </span>
+              </div>
+            </div>
+
+            <p id="error-date" class="hidden text-xs text-rose-600 font-medium pl-1 mb-4">
+              Please pick a date so I can clear my schedule for you.
+            </p>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                data-prev-step="2"
+                class="btn-no px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                data-next-step="4"
+                class="btn-yes flex-1 text-white font-semibold text-base py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Next Question</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               STEP 4 CARD: QUESTION 2 — DREAM DATE LOCATION
+               ================================================================ -->
+          <div id="step-card-4" class="step-card-panel glass-card rounded-[2rem] p-7 sm:p-10">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 mb-3 border border-blush-200/80">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+              </div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blush-600 mb-1">
+                Question 2 of 4
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-950">
+                Where would you like us to go?
+              </h3>
+            </div>
+
+            <div class="space-y-2 mb-6">
+              <label for="input-location" class="sr-only">Where would you like us to go?</label>
+              <input
+                type="text"
+                id="input-location"
+                name="location"
+                required
+                placeholder="Tell me your dream date location..."
+                class="romantic-input w-full rounded-2xl px-4 py-3.5 text-base"
+              />
+              <p id="error-location" class="hidden text-xs text-rose-600 font-medium pl-1">
+                Tell me anywhere you'd love to go together.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                data-prev-step="3"
+                class="btn-no px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                data-next-step="5"
+                class="btn-yes flex-1 text-white font-semibold text-base py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Next Question</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               STEP 5 CARD: QUESTION 3 — FAVORITE FOOD
+               ================================================================ -->
+          <div id="step-card-5" class="step-card-panel glass-card rounded-[2rem] p-7 sm:p-10">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 mb-3 border border-blush-200/80">
+                <i data-lucide="utensils" class="w-6 h-6"></i>
+              </div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blush-600 mb-1">
+                Question 3 of 4
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-950">
+                What's your favorite food?
+              </h3>
+            </div>
+
+            <div class="space-y-2 mb-6">
+              <label for="input-food" class="sr-only">What's your favorite food?</label>
+              <input
+                type="text"
+                id="input-food"
+                name="food"
+                required
+                placeholder="What would you love to eat?"
+                class="romantic-input w-full rounded-2xl px-4 py-3.5 text-base"
+              />
+              <p id="error-food" class="hidden text-xs text-rose-600 font-medium pl-1">
+                Let me know what you're craving most.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                data-prev-step="4"
+                class="btn-no px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                data-next-step="6"
+                class="btn-yes flex-1 text-white font-semibold text-base py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Next Question</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               STEP 6 CARD: QUESTION 4 — FAVORITE DRINK + COMPLETE PLAN
+               ================================================================ -->
+          <div id="step-card-6" class="step-card-panel glass-card rounded-[2rem] p-7 sm:p-10">
+            <div class="text-center mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 mb-3 border border-blush-200/80">
+                <i data-lucide="cup-soda" class="w-6 h-6"></i>
+              </div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blush-600 mb-1">
+                Question 4 of 4
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-blush-950">
+                What's your favorite drink?
+              </h3>
+            </div>
+
+            <div class="space-y-2 mb-6">
+              <label for="input-drink" class="sr-only">What's your favorite drink?</label>
+              <input
+                type="text"
+                id="input-drink"
+                name="drink"
+                required
+                placeholder="What's your favorite drink?"
+                class="romantic-input w-full rounded-2xl px-4 py-3.5 text-base"
+              />
+              <p id="error-drink" class="hidden text-xs text-rose-600 font-medium pl-1">
+                Don't forget your go-to drink order.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                data-prev-step="5"
+                class="btn-no px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Back</span>
+              </button>
+              <button
+                type="submit"
+                class="btn-yes flex-1 text-white font-semibold text-base py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Complete Our Date Plan</span>
+                <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: SCREENSHOT-FRIENDLY CONFIRMATION SCREEN
+         ====================================================================== -->
+    <section id="screen-confirmation" class="screen-section py-10 px-4" aria-label="Date Confirmation">
+      <div class="max-w-lg w-full flex flex-col items-center">
+        <!-- Clean Screenshot Card -->
+        <div
+          id="screenshot-card"
+          class="glass-card w-full rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden border-2 border-white"
+        >
+          <!-- Circular Photo Avatar Frame (with Fallback Heart Badge) -->
+          <div class="flex justify-center mb-4">
+            <div
+              id="summary-photo-ring"
+              class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-blush-500 via-blush-400 to-rose-300 shadow-lg"
+            >
+              <div class="w-full h-full rounded-full overflow-hidden bg-blush-100 flex items-center justify-center">
+                <img
+                  id="summary-photo-img"
+                  src=""
+                  alt="My Date"
+                  class="hidden w-full h-full object-cover"
+                />
+                <div
+                  id="summary-photo-fallback"
+                  class="w-full h-full bg-gradient-to-br from-blush-500 to-blush-600 text-white flex items-center justify-center"
+                >
+                  <i data-lucide="heart" class="w-10 h-10 fill-current"></i>
+                </div>
+              </div>
+              <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-blush-600 text-white flex items-center justify-center shadow border-2 border-white">
+                <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+              </span>
+            </div>
+          </div>
+
+          <h2 id="confirmation-heading" class="font-display text-3xl sm:text-5xl font-bold text-blush-950 tracking-tight mb-2">
+            IT'S A DATE!
+          </h2>
+
+          <p id="confirmation-subtext" class="text-sm sm:text-base text-blush-900/80 max-w-md mx-auto mb-7 leading-relaxed">
+            I can't wait to spend that special time with you. Thank you for saying yes!
+          </p>
+
+          <!-- Styled Date Summary Card -->
+          <div class="bg-white/80 rounded-2xl p-5 sm:p-6 border border-blush-200/80 text-left space-y-4 shadow-sm mb-7">
+            <div class="flex items-start gap-3.5 pb-3.5 border-b border-blush-100">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="user-heart" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-blush-600">
+                  My Special Date
+                </p>
+                <p id="summary-name" class="text-base font-semibold text-blush-950 mt-0.5 break-words">
+                  —
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pb-3.5 border-b border-blush-100">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-blush-600">
+                  Preferred Date
+                </p>
+                <p id="summary-date" class="text-base font-semibold text-blush-950 mt-0.5">
+                  —
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pb-3.5 border-b border-blush-100">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-blush-600">
+                  Preferred Location
+                </p>
+                <p id="summary-location" class="text-base font-semibold text-blush-950 mt-0.5 break-words">
+                  —
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pb-3.5 border-b border-blush-100">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-blush-600">
+                  Favorite Food
+                </p>
+                <p id="summary-food" class="text-base font-semibold text-blush-950 mt-0.5 break-words">
+                  —
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="cup-soda" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-blush-600">
+                  Favorite Drink
+                </p>
+                <p id="summary-drink" class="text-base font-semibold text-blush-950 mt-0.5 break-words">
+                  —
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prominent Screenshot Callout -->
+          <div class="rounded-2xl bg-gradient-to-r from-blush-50 via-blush-100/90 to-blush-50 border border-blush-200 p-4 sm:p-5">
+            <div class="inline-flex items-center justify-center gap-2 text-blush-700 font-bold text-sm sm:text-base tracking-wide mb-1">
+              <i data-lucide="camera" class="w-4 h-4 text-blush-600"></i>
+              <span>NOW, SEND ME THE SCREENSHOT!</span>
+            </div>
+            <p class="text-xs sm:text-sm text-blush-900/75 leading-relaxed">
+              CAN I SEE? HEHEEHE
+            </p>
+          </div>
+        </div>
+
+        <!-- Subtle Return Button Below Card -->
+        <button
+          id="btn-restart"
+          type="button"
+          class="mt-6 text-xs sm:text-sm font-medium text-blush-800/75 hover:text-blush-700 inline-flex items-center gap-1.5 px-4 py-2 rounded-full hover:bg-white/60 transition-colors cursor-pointer"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Take Me Back to the Beginning</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 5: MINIMALIST "NO" SCREEN (Pure White, Centered Lyrics Only)
+         ====================================================================== -->
+    <section
+      id="screen-no"
+      class="screen-section bg-white text-black px-6"
+      aria-label="A Quiet Reflection"
+    >
+      <!-- Centered Single-Line Synchronized Lyrics Display -->
+      <div class="w-full max-w-2xl mx-auto flex items-center justify-center min-h-[70vh] text-center">
+        <p
+          id="no-lyric-display"
+          class="lyric-line font-serif text-2xl sm:text-4xl md:text-[2.6rem] font-medium text-neutral-900 leading-relaxed tracking-tight select-none"
+        >
+          Sapat na sa akin
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT: INVISIBLE MUSIC ENGINE, LYRICS SYNC & NAVIGATION
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. LYRICS & TIMESTAMP CONFIGURATION FOR THE MINIMALIST "NO" SCREEN
+            - Change `time` (in seconds) to match the exact second in assets/no.mp3
+         ---------------------------------------------------------------------- */
+      const NO_SCREEN_LYRICS = [
+        { time: 0.0, text: "Sapat na sa akin (na sa akin)" },
+        { time: 8.5, text: "Hindi na aamin (na aamin)" },
+        { time: 17.0, text: "Hindi na aasa (na aasa)" },
+        { time: 24.0, text: "Ako'y maligaya (maligaya)" },
+        { time: 32.4, text: "Sapat na sa akin" },
+        { time: 40.5, text: "'Di na aaminin" },
+        { time: 48.5, text: "Hindi na aasa" },
+        { time: 56.0, text: "Ako'y liligaya" },
+        { time: 62.0, text: "Hindi ko naman yata ikamamatay" },
+        { time: 69.0, text: "Kung hindi ko mahawakan ang iyong kamay" },
+        { time: 77.5, text: "Handa 'kong mabuhay sa aking kalokohan" },
+        { time: 85.0, text: "Kung wala ka sa 'king buhay, walang kalungkutan" },
+        { time: 93.5, text: "Hindi ko yata tanggap ang buhay" },
+        { time: 100.5, text: "Kung sa'n 'di ko mahawakan ang iyong kamay" },
+        { time: 109.0, text: "Handa 'kong harapin ka, walang katiyakan" },
+        { time: 117.5, text: "Kahit na takot sa maaaring kasagutan" }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. INVISIBLE HTML5 AUDIO & FALLBACK CLOCK ENGINE
+         ---------------------------------------------------------------------- */
+      class RomanticAudioEngine {
+        constructor() {
+          this.tracks = {
+            intro: 'Lia.mp3',
+            yes: 'Dear.mp3',
+            no: 'Waltz Of Four Left Feet.mp3',
+          };
+
+          this.audio = new Audio();
+          this.audio.preload = 'auto';
+          this.currentTrackKey = 'intro';
+          this.isPlaying = false;
+          this.hasAudioError = false;
+
+          // Fallback virtual timer if MP3 files are missing or blocked
+          this.fallbackDuration = 50;
+          this.fallbackElapsed = 0;
+          this.lastTickTime = null;
+          this.onTickCallback = null;
+
+          this._bindEvents();
+        }
+
+        _bindEvents() {
+          this.audio.addEventListener('error', () => {
+            this.hasAudioError = true;
+          });
+
+          this.audio.addEventListener('loadedmetadata', () => {
+            if (isFinite(this.audio.duration) && this.audio.duration > 0) {
+              this.hasAudioError = false;
+            }
+          });
+
+          // Unlock audio silently on first user interaction anywhere on the page
+          const unlockAudio = () => {
+            if (!this.isPlaying) {
+              this.play();
+            }
+            document.removeEventListener('pointerdown', unlockAudio);
+            document.removeEventListener('keydown', unlockAudio);
+          };
+          document.addEventListener('pointerdown', unlockAudio);
+          document.addEventListener('keydown', unlockAudio);
+
+          // Main update loop
+          setInterval(() => this._tick(), 120);
+        }
+
+        _tick() {
+          if (!this.isPlaying) {
+            this.lastTickTime = performance.now();
+            return;
+          }
+
+          const now = performance.now();
+          const dt = this.lastTickTime ? (now - this.lastTickTime) / 1000 : 0.12;
+          this.lastTickTime = now;
+
+          let currentTime = 0;
+          let duration = this.fallbackDuration;
+
+          if (!this.hasAudioError && !this.audio.paused && isFinite(this.audio.duration) && this.audio.duration > 0) {
+            currentTime = this.audio.currentTime;
+            duration = this.audio.duration;
+          } else {
+            this.fallbackElapsed = (this.fallbackElapsed + dt) % this.fallbackDuration;
+            currentTime = this.fallbackElapsed;
+            duration = this.fallbackDuration;
+          }
+
+          const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
+          if (typeof this.onTickCallback === 'function') {
+            this.onTickCallback({
+              currentTime,
+              duration,
+              progressPercent,
+              trackKey: this.currentTrackKey,
+            });
+          }
+        }
+
+        switchTrack(trackKey) {
+          if (!this.tracks[trackKey]) return;
+
+          this.audio.pause();
+          this.audio.currentTime = 0;
+          this.fallbackElapsed = 0;
+          this.lastTickTime = performance.now();
+          this.hasAudioError = false;
+          this.currentTrackKey = trackKey;
+          this.audio.src = this.tracks[trackKey];
+          this.audio.loop = true;
+
+          this.play();
+        }
+
+        play() {
+          this.isPlaying = true;
+          this.lastTickTime = performance.now();
+          const playPromise = this.audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              // Keep virtual timer active seamlessly if browser blocks autoplay before click
+            });
+          }
+        }
+      }
+
+      const music = new RomanticAudioEngine();
+
+      /* ----------------------------------------------------------------------
+         3. SYNCHRONIZED LYRIC ENGINE FOR THE "NO" SCREEN (TIMESTAMP-BASED)
+         ---------------------------------------------------------------------- */
+      const noLyricDisplay = document.getElementById('no-lyric-display');
+      let currentLyricIndex = -1;
+
+      function updateSynchronizedLyrics(currentTime) {
+        if (music.currentTrackKey !== 'no') return;
+
+        let targetIndex = 0;
+        for (let i = 0; i < NO_SCREEN_LYRICS.length; i++) {
+          if (currentTime >= NO_SCREEN_LYRICS[i].time) {
+            targetIndex = i;
+          } else {
+            break;
+          }
+        }
+
+        if (targetIndex !== currentLyricIndex) {
+          currentLyricIndex = targetIndex;
+          noLyricDisplay.classList.remove('visible');
+
+          setTimeout(() => {
+            if (music.currentTrackKey === 'no') {
+              noLyricDisplay.textContent = NO_SCREEN_LYRICS[targetIndex].text;
+              noLyricDisplay.classList.add('visible');
+            }
+          }, 360);
+        }
+      }
+
+      music.onTickCallback = ({ currentTime }) => {
+        updateSynchronizedLyrics(currentTime);
+      };
+
+      /* ----------------------------------------------------------------------
+         4. FLOATING SVG HEARTS & CELEBRATORY PARTICLE BURST
+         ---------------------------------------------------------------------- */
+      const floatingLayer = document.getElementById('floating-hearts-layer');
+      const celebrationLayer = document.getElementById('celebration-layer');
+
+      function createHeartSVG(size, color) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', color);
+
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute(
+          'd',
+          'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+        );
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function spawnAmbientFloatingHearts(count = 18) {
+        const colors = ['#fb7192', '#fda4b8', '#f43f6b', '#fecdd7', '#e11d52'];
+        floatingLayer.innerHTML = '';
+
+        for (let i = 0; i < count; i++) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'floating-heart';
+
+          const size = Math.floor(Math.random() * 18) + 14;
+          const left = Math.random() * 100;
+          const duration = (Math.random() * 11 + 12).toFixed(2);
+          const delay = (Math.random() * -18).toFixed(2);
+          const sway = `${Math.floor(Math.random() * 60 - 30)}px`;
+          const opacity = (Math.random() * 0.28 + 0.16).toFixed(2);
+          const color = colors[i % colors.length];
+
+          wrapper.style.left = `${left}%`;
+          wrapper.style.animationDuration = `${duration}s`;
+          wrapper.style.animationDelay = `${delay}s`;
+          wrapper.style.setProperty('--sway', sway);
+          wrapper.style.setProperty('--heart-opacity', opacity);
+
+          wrapper.appendChild(createHeartSVG(size, color));
+          floatingLayer.appendChild(wrapper);
+        }
+      }
+
+      function triggerYesHeartBurst(originX, originY) {
+        const colors = ['#e11d52', '#f43f6b', '#fb7192', '#fda4b8', '#be1243'];
+        const particleCount = 34;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'burst-heart';
+
+          const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
+          const velocity = Math.random() * 180 + 70;
+          const tx = `${Math.cos(angle) * velocity}px`;
+          const ty = `${Math.sin(angle) * velocity - 60}px`;
+          const rot = `${Math.floor(Math.random() * 140 - 70)}deg`;
+          const size = Math.floor(Math.random() * 16) + 12;
+          const color = colors[i % colors.length];
+
+          particle.style.left = `${originX}px`;
+          particle.style.top = `${originY}px`;
+          particle.style.setProperty('--tx', tx);
+          particle.style.setProperty('--ty', ty);
+          particle.style.setProperty('--rot', rot);
+
+          particle.appendChild(createHeartSVG(size, color));
+          celebrationLayer.appendChild(particle);
+
+          setTimeout(() => particle.remove(), 1650);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. TYPING ANIMATION HELPER
+         ---------------------------------------------------------------------- */
+      let typingTimer = null;
+
+      function typeText(element, text, speed = 42) {
+        if (!element) return;
+        clearInterval(typingTimer);
+        element.textContent = '';
+        element.classList.remove('done');
+
+        let idx = 0;
+        typingTimer = setInterval(() => {
+          if (idx < text.length) {
+            element.textContent += text.charAt(idx);
+            idx++;
+          } else {
+            clearInterval(typingTimer);
+            element.classList.add('done');
+          }
+        }, speed);
+      }
+
+      /* ----------------------------------------------------------------------
+         6. SCREEN NAVIGATION & THEME SWITCHING
+         ---------------------------------------------------------------------- */
+      const screens = {
+        intro: document.getElementById('screen-intro'),
+        question: document.getElementById('screen-question'),
+        yesForm: document.getElementById('screen-yes-form'),
+        confirmation: document.getElementById('screen-confirmation'),
+        no: document.getElementById('screen-no'),
+      };
+
+      function showScreen(targetKey) {
+        Object.entries(screens).forEach(([key, el]) => {
+          if (!el) return;
+          if (key === targetKey) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (targetKey === 'no') {
+          document.body.classList.remove('romantic-mode');
+          document.body.classList.add('minimal-no-mode');
+        } else {
+          document.body.classList.remove('minimal-no-mode');
+          document.body.classList.add('romantic-mode');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. MULTI-CARD QUESTIONNAIRE STEP FLOW, PHOTO UPLOAD, DATE CHIPS & VALIDATION
+         ---------------------------------------------------------------------- */
+      const form = document.getElementById('date-plan-form');
+      const totalSteps = 6;
+      let currentStep = 1;
+      let uploadedPhotoDataUrl = '';
+
+      const photoInput = document.getElementById('input-photo');
+      const photoUploadPreview = document.getElementById('photo-upload-preview');
+      const photoUploadPlaceholder = document.getElementById('photo-upload-placeholder');
+      const btnChangePhoto = document.getElementById('btn-change-photo');
+      const errorPhoto = document.getElementById('error-photo');
+
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          uploadedPhotoDataUrl = event.target.result;
+          photoUploadPreview.src = uploadedPhotoDataUrl;
+          photoUploadPreview.classList.remove('hidden');
+          photoUploadPlaceholder.classList.add('hidden');
+          btnChangePhoto.classList.remove('hidden');
+          errorPhoto.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnChangePhoto.addEventListener('click', () => {
+        photoInput.click();
+      });
+
+      const stepMeta = {
+        1: {
+          title: 'Getting Official',
+          input: document.getElementById('input-name'),
+          error: document.getElementById('error-name')
+        },
+        2: {
+          title: 'Keepsake Photo',
+          input: photoInput,
+          error: errorPhoto
+        },
+        3: {
+          title: 'Choosing Our Day',
+          input: document.getElementById('input-date'),
+          error: document.getElementById('error-date')
+        },
+        4: {
+          title: 'Dream Destination',
+          input: document.getElementById('input-location'),
+          error: document.getElementById('error-location')
+        },
+        5: {
+          title: 'Favorite Cravings',
+          input: document.getElementById('input-food'),
+          error: document.getElementById('error-food')
+        },
+        6: {
+          title: 'Final Touch',
+          input: document.getElementById('input-drink'),
+          error: document.getElementById('error-drink')
+        }
+      };
+
+      const formProgressBar = document.getElementById('form-progress-bar');
+      const formProgressLabel = document.getElementById('form-progress-label');
+      const stepTitleBadge = document.getElementById('step-title-badge');
+
+      const dateInput = document.getElementById('input-date');
+      const datePreviewText = document.getElementById('date-preview-text');
+      const chipFriday = document.getElementById('chip-friday');
+      const chipWeekend = document.getElementById('chip-weekend');
+      const chipNextWeek = document.getElementById('chip-nextweek');
+      const dateChips = [chipFriday, chipWeekend, chipNextWeek];
+
+      function toISODateLocal(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      // Set minimum selectable date to today
+      const nowDate = new Date();
+      dateInput.setAttribute('min', toISODateLocal(nowDate));
+
+      // Compute upcoming quick-pick dates
+      function getUpcomingDayISO(targetWeekday, minDaysAhead = 1) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        const currentDay = d.getDay();
+        let diff = (targetWeekday - currentDay + 7) % 7;
+        if (diff < minDaysAhead) diff += 7;
+        d.setDate(d.getDate() + diff);
+        return toISODateLocal(d);
+      }
+
+      const upcomingFridayISO = getUpcomingDayISO(5, 1);
+      const upcomingSaturdayISO = getUpcomingDayISO(6, 1);
+      const nextWeekISO = (() => {
+        const d = new Date();
+        d.setDate(d.getDate() + 7);
+        return toISODateLocal(d);
+      })();
+
+      function formatPrettyDate(isoDateStr) {
+        if (!isoDateStr) return '—';
+        const [year, month, day] = isoDateStr.split('-').map(Number);
+        const dateObj = new Date(year, month - 1, day);
+        return dateObj.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function syncDatePickerUI() {
+        const val = dateInput.value;
+        dateChips.forEach((chip) => chip.classList.remove('selected'));
+
+        if (val) {
+          datePreviewText.textContent = formatPrettyDate(val);
+          datePreviewText.classList.remove('text-blush-800/80');
+          datePreviewText.classList.add('text-blush-950', 'font-semibold');
+
+          if (val === upcomingFridayISO) chipFriday.classList.add('selected');
+          if (val === upcomingSaturdayISO) chipWeekend.classList.add('selected');
+          if (val === nextWeekISO) chipNextWeek.classList.add('selected');
+        } else {
+          datePreviewText.textContent = 'Choose a day to preview our date';
+          datePreviewText.classList.remove('text-blush-950', 'font-semibold');
+          datePreviewText.classList.add('text-blush-800/80');
+        }
+      }
+
+      chipFriday.addEventListener('click', () => {
+        dateInput.value = upcomingFridayISO;
+        stepMeta[3].input.classList.remove('input-error');
+        stepMeta[3].error.classList.add('hidden');
+        syncDatePickerUI();
+      });
+
+      chipWeekend.addEventListener('click', () => {
+        dateInput.value = upcomingSaturdayISO;
+        stepMeta[3].input.classList.remove('input-error');
+        stepMeta[3].error.classList.add('hidden');
+        syncDatePickerUI();
+      });
+
+      chipNextWeek.addEventListener('click', () => {
+        dateInput.value = nextWeekISO;
+        stepMeta[3].input.classList.remove('input-error');
+        stepMeta[3].error.classList.add('hidden');
+        syncDatePickerUI();
+      });
+
+      dateInput.addEventListener('input', syncDatePickerUI);
+      dateInput.addEventListener('change', syncDatePickerUI);
+
+      function goToStep(stepNumber) {
+        currentStep = Math.min(totalSteps, Math.max(1, stepNumber));
+
+        for (let i = 1; i <= totalSteps; i++) {
+          const cardEl = document.getElementById(`step-card-${i}`);
+          if (cardEl) {
+            if (i === currentStep) {
+              cardEl.classList.add('active');
+            } else {
+              cardEl.classList.remove('active');
+            }
+          }
+        }
+
+        const percentage = (currentStep / totalSteps) * 100;
+        formProgressBar.style.width = `${percentage}%`;
+        formProgressLabel.textContent = `Step ${currentStep} of ${totalSteps}`;
+        stepTitleBadge.textContent = stepMeta[currentStep].title;
+
+        // Focus active text/date input smoothly
+        const activeInput = stepMeta[currentStep].input;
+        if (activeInput && activeInput.type !== 'file') {
+          setTimeout(() => activeInput.focus(), 180);
+        }
+      }
+
+      function validateStep(stepNumber) {
+        const meta = stepMeta[stepNumber];
+        if (!meta) return true;
+
+        if (stepNumber === 2) {
+          if (!uploadedPhotoDataUrl) {
+            meta.error.classList.remove('hidden');
+            return false;
+          }
+          meta.error.classList.add('hidden');
+          return true;
+        }
+
+        if (!meta.input.value.trim()) {
+          meta.input.classList.add('input-error');
+          meta.error.classList.remove('hidden');
+          meta.input.focus();
+          return false;
+        }
+
+        meta.input.classList.remove('input-error');
+        meta.error.classList.add('hidden');
+        return true;
+      }
+
+      // Clear error state on typing/changing
+      Object.values(stepMeta).forEach(({ input, error }) => {
+        if (!input || input.type === 'file') return;
+        input.addEventListener('input', () => {
+          if (input.value.trim()) {
+            input.classList.remove('input-error');
+            error.classList.add('hidden');
+          }
+        });
+        input.addEventListener('change', () => {
+          if (input.value.trim()) {
+            input.classList.remove('input-error');
+            error.classList.add('hidden');
+          }
+        });
+      });
+
+      // Next & Back card buttons
+      document.querySelectorAll('[data-next-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextStep = Number(btn.getAttribute('data-next-step'));
+          if (validateStep(currentStep)) {
+            goToStep(nextStep);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-prev-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prevStep = Number(btn.getAttribute('data-prev-step'));
+          goToStep(prevStep);
+        });
+      });
+
+      // Allow pressing Enter inside steps 1-4 to advance smoothly instead of premature submit
+      form.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && currentStep < totalSteps) {
+          e.preventDefault();
+          if (validateStep(currentStep)) {
+            goToStep(currentStep + 1);
+          }
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateStep(currentStep)) return;
+
+        const enteredName = document.getElementById('input-name').value.trim();
+
+        // Populate Circular Photo on Confirmation Card
+        const summaryPhotoImg = document.getElementById('summary-photo-img');
+        const summaryPhotoFallback = document.getElementById('summary-photo-fallback');
+        if (uploadedPhotoDataUrl) {
+          summaryPhotoImg.src = uploadedPhotoDataUrl;
+          summaryPhotoImg.classList.remove('hidden');
+          summaryPhotoFallback.classList.add('hidden');
+        } else {
+          summaryPhotoImg.classList.add('hidden');
+          summaryPhotoFallback.classList.remove('hidden');
+        }
+
+        // Populate Personalized Confirmation Summary Card
+        document.getElementById('confirmation-heading').textContent = enteredName
+          ? `IT'S A DATE, ${enteredName.toUpperCase()}!`
+          : "IT'S A DATE!";
+        document.getElementById('confirmation-subtext').textContent = enteredName
+          ? `I can't wait to spend that special time with you, ${enteredName}. Thank you for saying yes!`
+          : "I can't wait to spend that special time with you. Thank you for saying yes!";
+
+        document.getElementById('summary-name').textContent = enteredName || '—';
+        document.getElementById('summary-date').textContent = formatPrettyDate(
+          document.getElementById('input-date').value
+        );
+        document.getElementById('summary-location').textContent =
+          document.getElementById('input-location').value.trim();
+        document.getElementById('summary-food').textContent =
+          document.getElementById('input-food').value.trim();
+        document.getElementById('summary-drink').textContent =
+          document.getElementById('input-drink').value.trim();
+
+        // Celebratory burst & transition to Screen 4
+        triggerYesHeartBurst(window.innerWidth / 2, window.innerHeight * 0.45);
+        showScreen('confirmation');
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SCREEN NAVIGATION EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      // Screen 1 -> Screen 2
+      document.getElementById('btn-open-message').addEventListener('click', () => {
+        if (!music.isPlaying) {
+          music.play();
+        }
+        showScreen('question');
+        setTimeout(() => {
+          typeText(
+            document.getElementById('question-typing-heading'),
+            "There's something I've been wanting to ask you...",
+            40
+          );
+        }, 320);
+      });
+
+      // Screen 2 -> Screen 3 (YES)
+      document.getElementById('btn-yes').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        triggerYesHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        music.switchTrack('yes');
+        goToStep(1);
+        setTimeout(() => {
+          showScreen('yesForm');
+        }, 350);
+      });
+
+      // Screen 2 -> Screen 5 (NO)
+      document.getElementById('btn-no').addEventListener('click', () => {
+        currentLyricIndex = 0;
+        noLyricDisplay.classList.remove('visible');
+        noLyricDisplay.textContent = NO_SCREEN_LYRICS[0].text;
+
+        showScreen('no');
+        music.switchTrack('no');
+
+        setTimeout(() => {
+          noLyricDisplay.classList.add('visible');
+        }, 250);
+      });
+
+      // Screen 4 -> Screen 1 (Restart)
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        form.reset();
+        uploadedPhotoDataUrl = '';
+        photoUploadPreview.src = '';
+        photoUploadPreview.classList.add('hidden');
+        photoUploadPlaceholder.classList.remove('hidden');
+        btnChangePhoto.classList.add('hidden');
+        errorPhoto.classList.add('hidden');
+        syncDatePickerUI();
+        goToStep(1);
+        music.switchTrack('intro');
+        showScreen('intro');
+      });
+
+      /* ----------------------------------------------------------------------
+         9. INITIAL BOOTSTRAP
+         ---------------------------------------------------------------------- */
+      window.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+        spawnAmbientFloatingHearts(20);
+        // Start intro track silently in background (unlocks immediately on first click/tap)
+        music.switchTrack('intro');
+      });
+    })();
+  </script>
+</body>
+</html>
